@@ -1,0 +1,6 @@
+# Normalize line endings. The repo began life on Windows and carried a mix of
+# CRLF and LF, which turned any edit into a whole-file diff.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
