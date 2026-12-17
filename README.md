@@ -61,7 +61,7 @@ No component library and no state-management dependency: the UI is hand-built SV
 Requires Node 20.19+ (developed on 26.x).
 
 ```bash
-git clone https://github.com/<your-username>/royals-pitch-tracker.git
+git clone https://github.com/ColinShier/royals-pitch-tracker.git
 cd royals-pitch-tracker
 npm install
 cp .env.example .env
