@@ -89,29 +89,29 @@ export default function StrikeZone({ onLocationSet, onDotClick, pitchType, locat
       onMouseLeave={handleMouseLeave}
     >
       {/* Background */}
-      <rect x="0" y="0" width={SVG_W} height={SVG_H} fill="#f8fafc" />
+      <rect x="0" y="0" width={SVG_W} height={SVG_H} style={{ fill: 'var(--bg-surface)' }} />
 
       {/* Outer frame */}
-      <rect x="120" y="60" width="240" height="320" stroke="#e2e8f0" fill="none" strokeWidth="1" />
+      <rect x="120" y="60" width="240" height="320" style={{ stroke: 'var(--border)' }} fill="none" strokeWidth="1" />
 
       {/* Strike zone */}
       <rect
         x={SZ_X} y={SZ_Y}
         width={SZ_W} height={SZ_H}
-        stroke="#2563eb" strokeWidth="1.5" fill="rgba(37,99,235,0.04)"
+        style={{ stroke: 'var(--accent)' }} strokeWidth="1.5" fill="rgba(37,99,235,0.06)"
       />
 
       {/* 3x3 grid lines inside zone */}
-      <line x1={SZ_X + SZ_W / 3}       y1={SZ_Y} x2={SZ_X + SZ_W / 3}       y2={SZ_Y + SZ_H} stroke="#e2e8f0" strokeWidth="1" />
-      <line x1={SZ_X + (SZ_W / 3) * 2} y1={SZ_Y} x2={SZ_X + (SZ_W / 3) * 2} y2={SZ_Y + SZ_H} stroke="#e2e8f0" strokeWidth="1" />
-      <line x1={SZ_X} y1={SZ_Y + SZ_H / 3}       x2={SZ_X + SZ_W} y2={SZ_Y + SZ_H / 3}       stroke="#e2e8f0" strokeWidth="1" />
-      <line x1={SZ_X} y1={SZ_Y + (SZ_H / 3) * 2} x2={SZ_X + SZ_W} y2={SZ_Y + (SZ_H / 3) * 2} stroke="#e2e8f0" strokeWidth="1" />
+      <line x1={SZ_X + SZ_W / 3}       y1={SZ_Y} x2={SZ_X + SZ_W / 3}       y2={SZ_Y + SZ_H} style={{ stroke: 'var(--border)' }} strokeWidth="1" />
+      <line x1={SZ_X + (SZ_W / 3) * 2} y1={SZ_Y} x2={SZ_X + (SZ_W / 3) * 2} y2={SZ_Y + SZ_H} style={{ stroke: 'var(--border)' }} strokeWidth="1" />
+      <line x1={SZ_X} y1={SZ_Y + SZ_H / 3}       x2={SZ_X + SZ_W} y2={SZ_Y + SZ_H / 3}       style={{ stroke: 'var(--border)' }} strokeWidth="1" />
+      <line x1={SZ_X} y1={SZ_Y + (SZ_H / 3) * 2} x2={SZ_X + SZ_W} y2={SZ_Y + (SZ_H / 3) * 2} style={{ stroke: 'var(--border)' }} strokeWidth="1" />
 
       {/* Labels */}
-      <text x={SVG_W / 2} y="50"          textAnchor="middle" fontSize="14" fill="#475569" fontFamily="IBM Plex Sans, sans-serif" fontWeight="800" style={{ textTransform: 'uppercase', letterSpacing: '0.06em' }}>HIGH</text>
-      <text x={SVG_W / 2} y="396"         textAnchor="middle" fontSize="14" fill="#475569" fontFamily="IBM Plex Sans, sans-serif" fontWeight="800" style={{ textTransform: 'uppercase', letterSpacing: '0.06em' }}>LOW</text>
-      <text x="60"        y={SVG_H / 2 + 4} textAnchor="middle" fontSize="14" fill="#475569" fontFamily="IBM Plex Sans, sans-serif" fontWeight="800" style={{ textTransform: 'uppercase', letterSpacing: '0.06em' }}>IN</text>
-      <text x={SVG_W - 60} y={SVG_H / 2 + 4} textAnchor="middle" fontSize="14" fill="#475569" fontFamily="IBM Plex Sans, sans-serif" fontWeight="800" style={{ textTransform: 'uppercase', letterSpacing: '0.06em' }}>OUT</text>
+      <text x={SVG_W / 2} y="50"          textAnchor="middle" fontSize="14" style={{ fill: 'var(--text-secondary)' }} fontFamily="IBM Plex Sans, sans-serif" fontWeight="800" style={{ textTransform: 'uppercase', letterSpacing: '0.06em' }}>HIGH</text>
+      <text x={SVG_W / 2} y="396"         textAnchor="middle" fontSize="14" style={{ fill: 'var(--text-secondary)' }} fontFamily="IBM Plex Sans, sans-serif" fontWeight="800" style={{ textTransform: 'uppercase', letterSpacing: '0.06em' }}>LOW</text>
+      <text x="60"        y={SVG_H / 2 + 4} textAnchor="middle" fontSize="14" style={{ fill: 'var(--text-secondary)' }} fontFamily="IBM Plex Sans, sans-serif" fontWeight="800" style={{ textTransform: 'uppercase', letterSpacing: '0.06em' }}>IN</text>
+      <text x={SVG_W - 60} y={SVG_H / 2 + 4} textAnchor="middle" fontSize="14" style={{ fill: 'var(--text-secondary)' }} fontFamily="IBM Plex Sans, sans-serif" fontWeight="800" style={{ textTransform: 'uppercase', letterSpacing: '0.06em' }}>OUT</text>
 
       {/* Previous at-bat pitch dots */}
       {previousPitches.map((p, i) => {
@@ -130,7 +130,7 @@ export default function StrikeZone({ onLocationSet, onDotClick, pitchType, locat
           y={SVG_H - 6}
           textAnchor="end"
           fontSize="8"
-          fill="#000000"
+          style={{ fill: 'var(--text-primary)' }}
           fillOpacity="0.7"
           fontFamily="'IBM Plex Mono', monospace"
           style={{ pointerEvents: 'none', userSelect: 'none' }}
@@ -146,7 +146,7 @@ export default function StrikeZone({ onLocationSet, onDotClick, pitchType, locat
         const r = 10;
         return (
           <g onClick={(e) => { e.stopPropagation(); onDotClick?.(); }} style={{ cursor: 'pointer' }}>
-            <circle cx={cx} cy={cy} r={r} fill="white" stroke="#94a3b8" strokeWidth="1" />
+            <circle cx={cx} cy={cy} r={r} style={{ fill: 'var(--bg-surface)', stroke: 'var(--border-strong)' }} strokeWidth="1" />
             <path
               d={`M ${cx - r*0.22},${cy - r*0.78} C ${cx - r*0.82},${cy - r*0.3} ${cx - r*0.82},${cy + r*0.3} ${cx - r*0.22},${cy + r*0.78}`}
               fill="none" stroke="#dc2626" strokeWidth="0.9" strokeLinecap="round"
@@ -158,7 +158,7 @@ export default function StrikeZone({ onLocationSet, onDotClick, pitchType, locat
               strokeDasharray="1.8 1.4"
             />
             <text x={cx} y={cy} textAnchor="middle" dominantBaseline="middle"
-              fontSize="4.5" fontWeight="700" fill="#475569"
+              fontSize="4.5" fontWeight="700" style={{ fill: 'var(--text-secondary)' }}
               fontFamily="IBM Plex Sans, sans-serif"
               style={{ letterSpacing: '0.04em', pointerEvents: 'none', userSelect: 'none' }}>
               pitch

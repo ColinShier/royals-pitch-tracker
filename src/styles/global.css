@@ -19,6 +19,10 @@
   --color-danger: #dc2626;
   --color-warning: #d97706;
   --color-neutral: #64748b;
+  /* Tinted surfaces that pair with the semantic colours */
+  --color-danger-subtle: #fef2f2;
+  --color-success-subtle: #f0fdf4;
+  --color-warning-subtle: #fefce8;
   /* Text */
   --text-primary: #0f172a;
   --text-secondary: #475569;
@@ -45,6 +49,10 @@
   --color-danger: #ef4444;
   --color-warning: #f59e0b;
   --color-neutral: #94a3b8;
+  /* Tinted surfaces that pair with the semantic colours */
+  --color-danger-subtle: #2c1618;
+  --color-success-subtle: #10251a;
+  --color-warning-subtle: #2a2210;
   /* Text */
   --text-primary: #e2e8f0;
   --text-secondary: #b6c2d4;

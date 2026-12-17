@@ -1,5 +1,6 @@
 .page {
   min-height: 100vh;
+  min-height: 100svh;
   background: var(--bg-base);
 }
 
@@ -311,7 +312,7 @@
   padding: 2px 8px;
   border-radius: 999px;
   color: white;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -445,7 +446,7 @@
   display: inline-block;
   padding: 1px 7px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.03em;
   text-transform: uppercase;

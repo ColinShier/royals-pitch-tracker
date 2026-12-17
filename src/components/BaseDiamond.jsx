@@ -6,7 +6,9 @@ export default function BaseDiamond({ runners, onToggle }) {
   const r2 = runners[1] === '1';
   const r3 = runners[2] === '1';
 
-  const baseFill = (on) => on ? '#2563eb' : 'white';
+  // The field itself stays literal in both themes: grass is green, dirt is brown,
+  // and bases are white. Only the occupied-base highlight follows the accent.
+  const baseFill = (on) => on ? 'var(--accent)' : 'white';
   const baseEdge = (on) => on ? '#1d4ed8' : '#94a3b8';
 
   // Field coordinates

@@ -1,5 +1,6 @@
 .page {
   min-height: 100vh;
+  min-height: 100svh;
   background: var(--bg-base);
   display: flex;
   flex-direction: column;
@@ -71,6 +72,7 @@
   flex: 1;
   min-width: 1024px;
   height: calc(100vh - 48px);
+  height: calc(100svh - 48px);
   overflow: auto;
 }
 
@@ -104,7 +106,7 @@
 }
 
 .sectionLabel {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -207,7 +209,7 @@
 }
 
 .matchupRole {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -282,14 +284,14 @@
 }
 
 .pitchNum {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .pitchType {
   font-weight: 600;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-secondary);
 }
 
@@ -302,7 +304,7 @@
 }
 
 .pitchCount {
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
@@ -444,7 +446,7 @@
   background: none;
   border: 1px solid var(--border-strong);
   border-radius: 3px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-muted);
   cursor: pointer;
@@ -544,7 +546,7 @@
 }
 
 .outcomeSectionLabel {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -555,23 +557,23 @@
 }
 
 .ballLabel {
-  color: #2563eb;
-  background: #eff6ff;
+  color: var(--accent);
+  background: var(--accent-subtle);
 }
 
 .strikeLabel {
-  color: #dc2626;
-  background: #fef2f2;
+  color: var(--color-danger);
+  background: var(--color-danger-subtle);
 }
 
 .hitLabel {
-  color: #16a34a;
-  background: #f0fdf4;
+  color: var(--color-success);
+  background: var(--color-success-subtle);
 }
 
 .outLabelStyle {
-  color: #475569;
-  background: #f1f5f9;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
 }
 
 /* Full-width vertical outcome buttons */
@@ -595,40 +597,40 @@
 
 /* Ball outcomes */
 .ballBtnSelected {
-  background: #2563eb;
+  background: var(--accent);
   color: white;
-  border-color: #2563eb;
+  border-color: var(--accent);
 }
 
 /* Strike outcomes */
 .strikeBtnSelected {
-  background: #dc2626;
+  background: var(--color-danger);
   color: white;
-  border-color: #dc2626;
+  border-color: var(--color-danger);
 }
 
 /* Hit outcomes */
 .hitRowBtn {
-  border-color: #16a34a;
-  color: #16a34a;
+  border-color: var(--color-success);
+  color: var(--color-success);
 }
 
 .hitBtnSelected {
-  background: #16a34a;
+  background: var(--color-success);
   color: white;
-  border-color: #16a34a;
+  border-color: var(--color-success);
 }
 
 /* Out outcomes */
 .outRowBtn {
-  border-color: #475569;
-  color: #475569;
+  border-color: var(--text-secondary);
+  color: var(--text-secondary);
 }
 
 .outBtnSelected {
-  background: #475569;
+  background: var(--text-secondary);
   color: white;
-  border-color: #475569;
+  border-color: var(--text-secondary);
 }
 
 /* Ball in Play expander */
@@ -737,14 +739,18 @@
 .lineupRowActive {
   background: var(--accent-subtle);
   margin: 0 -14px;
-  padding: 5px 14px;
+  /* 3px taken off the left padding so the accent bar doesn't shift the text */
+  padding: 5px 14px 5px 11px;
+  border-left: 3px solid var(--accent);
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
 .lineupOrder {
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
   min-width: 16px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .lineupName {
@@ -757,7 +763,7 @@
 }
 
 .lineupSide {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
   font-weight: 600;
 }
@@ -783,7 +789,7 @@
 }
 
 .statName {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -866,7 +872,7 @@
 
 .dangerBtn {
   padding: 7px 16px;
-  background: #dc2626;
+  background: var(--color-danger);
   color: white;
   border: none;
   border-radius: 4px;
@@ -953,6 +959,8 @@
 .rosterTabActive {
   color: var(--accent);
   border-bottom-color: var(--accent);
+  border-bottom-width: 2px;
+  font-weight: 600;
 }
 
 /* Roster modal rows */
@@ -969,7 +977,7 @@
 
 .rosterSubHead {
   padding: 5px 14px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1021,7 +1029,7 @@
 }
 
 .rosterOrder {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-muted);
   min-width: 18px;
@@ -1036,7 +1044,7 @@
 }
 
 .rosterSide {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-muted);
   background: var(--bg-elevated);
@@ -1168,7 +1176,7 @@
 }
 
 .phBadgeRoster {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--accent);
@@ -1192,7 +1200,7 @@
   background: none;
   border: none;
   border-bottom: 2px solid transparent;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.03em;
   color: var(--text-muted);
@@ -1207,6 +1215,8 @@
 .rosterAddTypeBtnActive {
   color: var(--accent);
   border-bottom-color: var(--accent);
+  border-bottom-width: 2px;
+  font-weight: 600;
 }
 
 .rosterPHSelect {
@@ -1257,7 +1267,7 @@
 }
 
 .phBadge {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--accent);
@@ -1337,7 +1347,7 @@
   background: none;
   border: 1px solid var(--border-strong);
   border-radius: 3px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-muted);
   cursor: pointer;
@@ -1361,13 +1371,13 @@
 
 /* Fielder's Choice Safe button */
 .fcSafeLabel {
-  color: #16a34a;
+  color: var(--color-success);
 }
 
 .fcSafeBtn {
   background: none;
-  color: #16a34a;
-  border: 1px solid #16a34a;
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
 }
 
 .fcSafeBtn:hover {
@@ -1376,7 +1386,7 @@
 
 /* Bench sub-label in roster modal */
 .benchSubLabel {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1494,7 +1504,7 @@
   padding: 8px 10px;
   text-align: left;
   font-weight: 600;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-muted);

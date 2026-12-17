@@ -1,5 +1,6 @@
 .page {
   min-height: 100vh;
+  min-height: 100svh;
   background: var(--bg-base);
   display: flex;
   align-items: flex-start;
@@ -116,7 +117,7 @@
 
 .successMsg {
   font-size: 13px;
-  color: #16a34a;
+  color: var(--color-success);
   padding: 8px 12px;
   background: rgba(22, 163, 74, 0.08);
   border-radius: 4px;

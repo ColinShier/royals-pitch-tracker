@@ -1,5 +1,6 @@
 .page {
   min-height: 100vh;
+  min-height: 100svh;
   background: var(--bg-base);
 }
 
@@ -189,6 +190,8 @@
 .tabBtnActive {
   color: var(--accent);
   border-bottom-color: var(--accent);
+  border-bottom-width: 2px;
+  font-weight: 600;
 }
 
 /* Roster builder */
@@ -224,7 +227,7 @@
   padding: 6px 10px;
   background: var(--bg-elevated);
   border-bottom: 1px solid var(--border);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -238,7 +241,7 @@
   padding: 6px 10px;
   background: var(--bg-elevated);
   border-bottom: 1px solid var(--border);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -252,7 +255,7 @@
   padding: 6px 10px;
   background: var(--bg-elevated);
   border-bottom: 1px solid var(--border);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;

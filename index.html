@@ -2,9 +2,49 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Guelph Royals Pitch Tracker</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>Guelph Royals Pitch Tracker — Live pitch-by-pitch scoring</title>
+    <meta
+      name="description"
+      content="Live pitch-by-pitch baseball scoring: plot location, outcome, count and quality of contact in two taps, then export a CSV for the coaching staff."
+    />
+
+    <!-- Browser UI tint, matched to each theme -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1220" />
+
+    <!--
+      ⚠ REPLACE https://royals-pitch-tracker.vercel.app WITH THE REAL DEPLOYED URL
+      (four places below). Open Graph requires absolute URLs — relative paths are
+      ignored by most scrapers, so the preview card stays blank until this is right.
+    -->
+    <link rel="canonical" href="https://royals-pitch-tracker.vercel.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Royals Pitch Tracker" />
+    <meta property="og:title" content="Royals Pitch Tracker — Live baseball pitch-by-pitch scoring" />
+    <meta
+      property="og:description"
+      content="Plot every pitch as it happens — location, type, outcome and contact — then export a CSV that drops straight into the coaching staff's sheet."
+    />
+    <meta property="og:url" content="https://royals-pitch-tracker.vercel.app/" />
+    <meta property="og:image" content="https://royals-pitch-tracker.vercel.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Royals Pitch Tracker — a strike zone plotted with six colour-coded pitches."
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Royals Pitch Tracker — Live baseball pitch-by-pitch scoring" />
+    <meta
+      name="twitter:description"
+      content="Plot every pitch as it happens — location, type, outcome and contact — then export a CSV that drops straight into the coaching staff's sheet."
+    />
+    <meta name="twitter:image" content="https://royals-pitch-tracker.vercel.app/og.jpg" />
   </head>
   <body>
     <div id="root"></div>
