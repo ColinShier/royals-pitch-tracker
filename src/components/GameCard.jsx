@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { exportGameCsv } from '../lib/exportCsv';
-import { supabase } from '../lib/supabase';
+import * as gamesApi from '../lib/api/games';
 import { STATUS, STATUS_LABEL, STATUS_COLOR } from '../lib/gameStatus';
 import { displayName } from '../lib/profile';
 import styles from './GameCard.module.css';
@@ -12,7 +12,7 @@ export default function GameCard({ game, currentEmail, profiles, onStatusChange,
 
   async function handleDateChange(newDate) {
     if (!newDate || newDate === game.date) return;
-    const { error } = await supabase.from('games').update({ date: newDate }).eq('id', game.id);
+    const { error } = await gamesApi.update(game.id, { date: newDate });
     if (error) {
       onError?.(error.message);
       return;
@@ -21,7 +21,7 @@ export default function GameCard({ game, currentEmail, profiles, onStatusChange,
   }
 
   async function handleStatusChange(next) {
-    const { error } = await supabase.from('games').update({ status: next }).eq('id', game.id);
+    const { error } = await gamesApi.update(game.id, { status: next });
     if (error) {
       onError?.(error.message);
       return;
@@ -55,7 +55,7 @@ export default function GameCard({ game, currentEmail, profiles, onStatusChange,
         <button
           type="button"
           className={styles.actionBtn}
-          onClick={() => exportGameCsv(game.id, supabase)}
+          onClick={() => exportGameCsv(game.id)}
         >
           Export CSV
         </button>

@@ -1,4 +1,7 @@
 import Papa from 'papaparse';
+import * as gamesApi from './api/games';
+import * as pitchesApi from './api/pitches';
+import * as rostersApi from './api/rosters';
 
 const FC_QOC_OUTCOME = { GB: 'Groundout', LD: 'Lineout', FB: 'Flyout', PU: 'Popout' };
 
@@ -48,11 +51,11 @@ function buildFilename(game) {
   return `${home}_vs_${away}_${date}.csv`;
 }
 
-export async function exportGameCsv(gameId, supabase) {
+export async function exportGameCsv(gameId) {
   const [{ data: game, error: gameErr }, { data: pitches, error: pitchErr }, { data: roster }] = await Promise.all([
-    supabase.from('games').select('*').eq('id', gameId).single(),
-    supabase.from('pitches').select('*').eq('game_id', gameId).order('pitch_number', { ascending: true }),
-    supabase.from('rosters').select('*').eq('game_id', gameId),
+    gamesApi.get(gameId),
+    pitchesApi.listForGame(gameId),
+    rostersApi.listForGame(gameId),
   ]);
 
   if (gameErr || pitchErr) {

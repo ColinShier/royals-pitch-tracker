@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import * as gamesApi from '../lib/api/games';
+import * as pitchesApi from '../lib/api/pitches';
 import { exportGameCsv } from '../lib/exportCsv';
 import Toast from '../components/Toast';
 import styles from './GameLog.module.css';
@@ -77,32 +78,29 @@ function EditRow({ pitch, onSave, onCancel }) {
   async function handleSave() {
     setSaving(true);
     setError('');
-    const { error: err } = await supabase
-      .from('pitches')
-      .update({
-        half_inning: form.half_inning,
-        inning: form.inning ? parseInt(form.inning) : null,
-        outs: form.outs !== '' ? parseInt(form.outs) : null,
-        balls: form.balls !== '' ? parseInt(form.balls) : null,
-        strikes: form.strikes !== '' ? parseInt(form.strikes) : null,
-        count: form.count,
-        runners: form.runners,
-        batter: form.batter,
-        pitcher: form.pitcher,
-        batter_team: form.batter_team,
-        pitcher_team: form.pitcher_team,
-        batter_side: form.batter_side || null,
-        pitcher_side: form.pitcher_side || null,
-        pitch_type: form.pitch_type || null,
-        outcome: form.outcome,
-        quality_of_contact: form.quality_of_contact || null,
-        spray_chart: form.spray_chart || null,
-        time_to_plate_man_on_first: form.time_to_plate_man_on_first !== '' ? parseFloat(form.time_to_plate_man_on_first) : null,
-        pitch_location_x: form.pitch_location_x !== '' ? parseFloat(form.pitch_location_x) : null,
-        pitch_location_y: form.pitch_location_y !== '' ? parseFloat(form.pitch_location_y) : null,
-        notes: form.notes || null,
-      })
-      .eq('id', pitch.id);
+    const { error: err } = await pitchesApi.update(pitch.id, {
+      half_inning: form.half_inning,
+      inning: form.inning ? parseInt(form.inning) : null,
+      outs: form.outs !== '' ? parseInt(form.outs) : null,
+      balls: form.balls !== '' ? parseInt(form.balls) : null,
+      strikes: form.strikes !== '' ? parseInt(form.strikes) : null,
+      count: form.count,
+      runners: form.runners,
+      batter: form.batter,
+      pitcher: form.pitcher,
+      batter_team: form.batter_team,
+      pitcher_team: form.pitcher_team,
+      batter_side: form.batter_side || null,
+      pitcher_side: form.pitcher_side || null,
+      pitch_type: form.pitch_type || null,
+      outcome: form.outcome,
+      quality_of_contact: form.quality_of_contact || null,
+      spray_chart: form.spray_chart || null,
+      time_to_plate_man_on_first: form.time_to_plate_man_on_first !== '' ? parseFloat(form.time_to_plate_man_on_first) : null,
+      pitch_location_x: form.pitch_location_x !== '' ? parseFloat(form.pitch_location_x) : null,
+      pitch_location_y: form.pitch_location_y !== '' ? parseFloat(form.pitch_location_y) : null,
+      notes: form.notes || null,
+    });
 
     if (err) {
       setError(err.message);
@@ -246,8 +244,8 @@ export default function GameLog() {
   async function loadData() {
     setLoading(true);
     const [{ data: gameData, error: gameErr }, { data: pitchData, error: pitchErr }] = await Promise.all([
-      supabase.from('games').select('*').eq('id', gameId).single(),
-      supabase.from('pitches').select('*').eq('game_id', gameId).order('pitch_number', { ascending: true }),
+      gamesApi.get(gameId),
+      pitchesApi.listForGame(gameId),
     ]);
     if (gameErr || pitchErr) {
       setToast((gameErr || pitchErr).message);
@@ -264,7 +262,7 @@ export default function GameLog() {
 
   async function handleDateChange(newDate) {
     if (!newDate || newDate === game?.date) return;
-    const { error } = await supabase.from('games').update({ date: newDate }).eq('id', gameId);
+    const { error } = await gamesApi.update(gameId, { date: newDate });
     if (error) {
       setToast(error.message);
       return;
@@ -297,7 +295,7 @@ export default function GameLog() {
         <button
           type="button"
           className={styles.exportBtn}
-          onClick={() => exportGameCsv(gameId, supabase)}
+          onClick={() => exportGameCsv(gameId)}
           disabled={!game}
         >
           Export CSV

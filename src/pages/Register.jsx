@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import * as auth from '../lib/api/auth';
 import styles from './Login.module.css';
 
 export default function Register() {
@@ -23,13 +23,12 @@ export default function Register() {
     }
 
     // Listen for Supabase to process the invite token from the URL
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+    return auth.onAuthStateChange((event, session) => {
       if (event === 'SIGNED_IN' && window.location.hash.includes('type=invite')) {
         setMode('set-password');
         if (session?.user?.email) setEmail(session.user.email);
       }
     });
-    return () => subscription.unsubscribe();
   }, []);
 
   async function handleSignUp(e) {
@@ -40,7 +39,7 @@ export default function Register() {
       return;
     }
     setLoading(true);
-    const { error: err } = await supabase.auth.signUp({ email, password });
+    const { error: err } = await auth.signUp({ email, password });
     if (err) {
       setError(err.message);
     } else {
@@ -57,7 +56,7 @@ export default function Register() {
       return;
     }
     setLoading(true);
-    const { error: err } = await supabase.auth.updateUser({ password });
+    const { error: err } = await auth.updatePassword(password);
     if (err) {
       setError(err.message);
     } else {

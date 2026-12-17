@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import * as auth from '../lib/api/auth';
+import * as profilesApi from '../lib/api/profiles';
 import { ADMIN_CODE_CONFIGURED, isValidAdminCode, ensureProfile, fetchProfiles, isAdminUser } from '../lib/profile';
 import { fetchMyTeams, fetchTeamMemberIds, joinTeamByCode } from '../lib/teams';
 import { getTheme, setTheme } from '../lib/theme';
@@ -45,12 +46,8 @@ export default function Profile() {
   }, []);
 
   async function saveOwnProfile(fields) {
-    const { data: { user } } = await supabase.auth.getUser();
-    const { data, error } = await supabase
-      .from('profiles')
-      .upsert({ user_id: user.id, email: user.email, ...fields })
-      .select()
-      .single();
+    const user = await auth.getUser();
+    const { data, error } = await profilesApi.upsert({ user_id: user.id, email: user.email, ...fields });
     if (error) {
       setToast(`${error.message} — make sure the profiles SQL has been run in Supabase.`);
       return null;
@@ -93,7 +90,7 @@ export default function Profile() {
     e.preventDefault();
     if (!teamCode.trim()) return;
     setJoining(true);
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await auth.getUser();
     const { team, error } = await joinTeamByCode(teamCode.trim(), user.id);
     setJoining(false);
     if (error) {
@@ -117,7 +114,7 @@ export default function Profile() {
         <Link to="/" className={styles.backLink}>← Dashboard</Link>
         <span className={styles.navTitle}>Profile</span>
         <Link to="/schedule" className={styles.backLink}>Schedule</Link>
-        <button type="button" onClick={() => supabase.auth.signOut()} className={styles.signOut}>
+        <button type="button" onClick={() => auth.signOut()} className={styles.signOut}>
           Sign Out
         </button>
       </nav>

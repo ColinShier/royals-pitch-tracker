@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import * as auth from '../lib/api/auth';
+import * as gamesApi from '../lib/api/games';
+import * as pitchesApi from '../lib/api/pitches';
+import * as scheduleApi from '../lib/api/schedule';
 import { STATUS, STATUS_LABEL, STATUS_COLOR } from '../lib/gameStatus';
 import { ensureProfile, fetchProfiles, isAdminUser, displayName } from '../lib/profile';
 import { todayStr } from '../lib/week';
@@ -171,10 +174,7 @@ export default function Dashboard() {
       // Only published schedule rows are visible to non-admins and ping the assignee.
       // Past rows are needed too: once a game's date arrives it moves down into
       // the Current table, where it can finally be set up and scored.
-      supabase.from('scheduled_games')
-        .select('*')
-        .eq('published', true)
-        .order('game_date', { ascending: true })
+      scheduleApi.listPublished()
         .then(({ data }) => {
           if (!data) return;
           setScheduledRows(data);
@@ -188,10 +188,7 @@ export default function Dashboard() {
 
   async function loadGames() {
     setLoading(true);
-    const { data, error } = await supabase
-      .from('games')
-      .select('*')
-      .order('date', { ascending: false });
+    const { data, error } = await gamesApi.listAll();
 
     if (error) {
       setToast(error.message);
@@ -205,10 +202,7 @@ export default function Dashboard() {
     const maxInningByGame = {};
 
     // One aggregated row per game, computed in the database (never truncated)
-    const { data: summaryRows, error: summaryErr } = await supabase
-      .from('game_pitch_summary')
-      .select('game_id, pitch_count, inning_count')
-      .in('game_id', gameIds.length > 0 ? gameIds : ['00000000-0000-0000-0000-000000000000']);
+    const { data: summaryRows, error: summaryErr } = await gamesApi.summaries(gameIds);
 
     if (!summaryErr) {
       (summaryRows || []).forEach(({ game_id, pitch_count, inning_count }) => {
@@ -219,11 +213,7 @@ export default function Dashboard() {
       // View not created yet (run supabase/2026-07-09_game_pitch_summary.sql).
       // Fall back to the old client-side count, which is wrong past the row cap.
       console.error('game_pitch_summary unavailable, falling back:', summaryErr.message);
-      const { data: pitchRows, error: pitchErr } = await supabase
-        .from('pitches')
-        .select('game_id, inning')
-        .in('game_id', gameIds.length > 0 ? gameIds : ['00000000-0000-0000-0000-000000000000'])
-        .limit(10000);
+      const { data: pitchRows, error: pitchErr } = await pitchesApi.countsForGames(gameIds);
 
       if (pitchErr) console.error('Pitch fetch error:', pitchErr.message);
 
@@ -281,10 +271,7 @@ export default function Dashboard() {
   // Moving it to a future date re-files it under Upcoming on the next render.
   async function handleScheduledDateChange(id, newDate) {
     if (!newDate) return;
-    const { error } = await supabase
-      .from('scheduled_games')
-      .update({ game_date: newDate })
-      .eq('id', id);
+    const { error } = await scheduleApi.update(id, { game_date: newDate });
     if (error) {
       setToast(error.message);
       return;
@@ -295,8 +282,8 @@ export default function Dashboard() {
   async function handleDeleteConfirm() {
     if (!deleteTarget) return;
     setDeleting(true);
-    await supabase.from('pitches').delete().eq('game_id', deleteTarget.id);
-    const { error } = await supabase.from('games').delete().eq('id', deleteTarget.id);
+    await pitchesApi.removeForGame(deleteTarget.id);
+    const { error } = await gamesApi.remove(deleteTarget.id);
     setDeleting(false);
     if (error) {
       setToast(error.message);
@@ -326,7 +313,7 @@ export default function Dashboard() {
     : sortedGames;
 
   async function handleSignOut() {
-    await supabase.auth.signOut();
+    await auth.signOut();
   }
 
   const isAdmin = isAdminUser(currentEmail, myProfile);

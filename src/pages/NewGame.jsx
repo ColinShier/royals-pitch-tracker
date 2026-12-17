@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import * as auth from '../lib/api/auth';
+import * as gamesApi from '../lib/api/games';
+import * as rostersApi from '../lib/api/rosters';
 import { todayStr } from '../lib/week';
 import styles from './NewGame.module.css';
 
@@ -109,14 +111,10 @@ export default function NewGame() {
       return;
     }
     setLoading(true);
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await auth.getUser();
     const payload = { ...gameInfo, user_id: user.id, logged_by: user.email };
     if (assignedTo) payload.assigned_to = assignedTo;
-    const { data, error: err } = await supabase
-      .from('games')
-      .insert(payload)
-      .select()
-      .single();
+    const { data, error: err } = await gamesApi.create(payload);
     if (err) {
       setError(err.message);
       setLoading(false);
@@ -178,7 +176,7 @@ export default function NewGame() {
     ];
 
     if (allPlayers.length > 0) {
-      const { error: err } = await supabase.from('rosters').insert(allPlayers);
+      const { error: err } = await rostersApi.createMany(allPlayers);
       if (err) {
         setError(err.message);
         setLoading(false);
@@ -195,7 +193,7 @@ export default function NewGame() {
           <Link to="/" className={styles.backLink}>← Games</Link>
           <span className={styles.navBrand}>Guelph Royals Pitch Tracker</span>
         </div>
-        <button type="button" onClick={() => supabase.auth.signOut()} className={styles.signOut}>
+        <button type="button" onClick={() => auth.signOut()} className={styles.signOut}>
           Sign Out
         </button>
       </nav>

@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import * as auth from '../lib/api/auth';
+import * as gamesApi from '../lib/api/games';
+import * as pitchesApi from '../lib/api/pitches';
+import * as rostersApi from '../lib/api/rosters';
 import { advanceCount, advanceRunnersForOutcome, PA_ENDING_OUTCOMES } from '../lib/autoAdvance';
 import StrikeZone from '../components/StrikeZone';
 import PitchTypeButtons from '../components/PitchTypeButtons';
@@ -199,9 +202,9 @@ export default function LiveScoring() {
       { data: rosterData },
       { data: pitchData },
     ] = await Promise.all([
-      supabase.from('games').select('*').eq('id', gameId).single(),
-      supabase.from('rosters').select('*').eq('game_id', gameId).order('batting_order'),
-      supabase.from('pitches').select('*').eq('game_id', gameId).order('pitch_number', { ascending: false }),
+      gamesApi.get(gameId),
+      rostersApi.listForGame(gameId),
+      pitchesApi.listForGame(gameId, { ascending: false }),
     ]);
 
     if (gameErr) {
@@ -333,12 +336,7 @@ export default function LiveScoring() {
     // Load current at-bat pitches
     if (pitches.length > 0) {
       const last = pitches[0];
-      const { data: atBatData } = await supabase
-        .from('pitches')
-        .select('*')
-        .eq('game_id', gameId)
-        .eq('batter', last.batter)
-        .order('pitch_number', { ascending: true });
+      const { data: atBatData } = await pitchesApi.listForBatter(gameId, last.batter);
       // Only pitches in the current at-bat (after last PA-ending pitch)
       setAtBatPitches(getCurrentAtBat(atBatData || []));
     }
@@ -438,7 +436,7 @@ export default function LiveScoring() {
       pitch_location_y: locationY,
     };
 
-    const { data: inserted, error } = await supabase.from('pitches').insert(pitchData).select().single();
+    const { data: inserted, error } = await pitchesApi.create(pitchData);
     if (error) {
       setToast(error.message);
       setSubmitting(false);
@@ -456,17 +454,17 @@ export default function LiveScoring() {
       const existing = currentBatters.find((b) => b.player_name === batter);
       if (!existing) {
         const newOrder = currentBatters.length + 1;
-        supabase.from('rosters').insert({
+        rostersApi.create({
           game_id: gameId, player_name: batter, team: battingTeam,
           player_role: 'batter', batting_order: newOrder, bats: batterSide || null,
-        }).select().single().then(({ data: saved }) => {
+        }).then(({ data: saved }) => {
           const entry = saved || { player_name: batter, bats: batterSide || null, id: Date.now(), batting_order: newOrder, team: battingTeam, player_role: 'batter' };
           if (halfInning === 'TOP') setAwayBatters((prev) => [...prev, entry]);
           else setHomeBatters((prev) => [...prev, entry]);
           setRoster((prev) => [...prev, entry]);
         });
       } else if (batterSide && existing.bats !== batterSide && existing.id) {
-        supabase.from('rosters').update({ bats: batterSide }).eq('id', existing.id).then(() => {
+        rostersApi.update(existing.id, { bats: batterSide }).then(() => {
           const upd = (prev) => prev.map((b) => b.id === existing.id ? { ...b, bats: batterSide } : b);
           if (halfInning === 'TOP') setAwayBatters(upd);
           else setHomeBatters(upd);
@@ -480,10 +478,10 @@ export default function LiveScoring() {
     if (pitcherNameForReg !== 'Unknown') {
       const existingPitcher = pitchingTeamPitchers.find((p) => p.player_name === pitcherNameForReg);
       if (!existingPitcher) {
-        supabase.from('rosters').insert({
+        rostersApi.create({
           game_id: gameId, player_name: pitcherNameForReg, team: pitchingTeam,
           player_role: 'pitcher', throws: currentPitcherSide || null,
-        }).select().single().then(({ data: saved }) => {
+        }).then(({ data: saved }) => {
           const entry = saved || { player_name: pitcherNameForReg, throws: currentPitcherSide || null, id: Date.now(), team: pitchingTeam, player_role: 'pitcher' };
           if (halfInning === 'TOP') setHomePitchers((prev) => [...prev, entry]);
           else setAwayPitchers((prev) => [...prev, entry]);
@@ -559,7 +557,7 @@ export default function LiveScoring() {
   async function handleUndo() {
     if (recentPitches.length === 0) return;
     const last = recentPitches[0];
-    const { error } = await supabase.from('pitches').delete().eq('id', last.id);
+    const { error } = await pitchesApi.remove(last.id);
     if (error) { setToast(error.message); return; }
 
     // Restore state to what it was before the last pitch
@@ -666,10 +664,10 @@ export default function LiveScoring() {
     const nextBattingTeam = nextHalf === 'TOP' ? game?.away_team : game?.home_team;
     const nextBatters = nextHalf === 'TOP' ? awayBatters : homeBatters;
     const newOrder = nextBatters.length + 1;
-    const { data: saved } = await supabase.from('rosters').insert({
+    const { data: saved } = await rostersApi.create({
       game_id: gameId, player_name: name, team: nextBattingTeam,
       player_role: 'batter', batting_order: newOrder, bats: null,
-    }).select().single();
+    });
     const entry = saved || { player_name: name, bats: null, id: Date.now(), batting_order: newOrder, team: nextBattingTeam, player_role: 'batter' };
     if (nextHalf === 'TOP') setAwayBatters((prev) => [...prev, entry]);
     else setHomeBatters((prev) => [...prev, entry]);
@@ -684,7 +682,7 @@ export default function LiveScoring() {
     reordered.splice(toIdx, 0, moved);
     const updated = reordered.map((p, i) => ({ ...p, batting_order: i + 1 }));
     await Promise.all(updated.map((p) =>
-      supabase.from('rosters').update({ batting_order: p.batting_order }).eq('id', p.id)
+      rostersApi.update(p.id, { batting_order: p.batting_order })
     ));
     const replaceInRoster = (prev) => [
       ...prev.filter((p) => !(p.team === team && (p.player_role === 'batter' || p.player_role === 'both'))),
@@ -701,7 +699,7 @@ export default function LiveScoring() {
     const name = newName.trim();
     setRosterEditId(null);
     if (!name || name === player.player_name) return;
-    await supabase.from('rosters').update({ player_name: name }).eq('id', player.id);
+    await rostersApi.update(player.id, { player_name: name });
     const updated = { ...player, player_name: name };
     setRoster((prev) => prev.map((p) => p.id === player.id ? updated : p));
     if (player.player_role === 'pinch_hitter') {
@@ -720,7 +718,7 @@ export default function LiveScoring() {
 
   async function handleRosterRemove(player) {
     if (player.id && typeof player.id !== 'number') {
-      await supabase.from('rosters').delete().eq('id', player.id);
+      await rostersApi.remove(player.id);
     }
     setRoster((prev) => prev.filter((p) => p.id !== player.id));
     const rm = (prev) => prev.filter((p) => p.id !== player.id);
@@ -743,10 +741,10 @@ export default function LiveScoring() {
     const name = phName.trim();
     if (!name || !replacedOrder) return;
     const order = parseInt(replacedOrder);
-    const { data: saved } = await supabase.from('rosters').insert({
+    const { data: saved } = await rostersApi.create({
       game_id: gameId, player_name: name, team,
       player_role: 'pinch_hitter', batting_order: order, bats: null,
-    }).select().single();
+    });
     const entry = saved || { player_name: name, team, player_role: 'pinch_hitter', batting_order: order, id: Date.now() };
     setRoster((prev) => [...prev, entry]);
     setPhMap((prev) => ({
@@ -761,9 +759,9 @@ export default function LiveScoring() {
   async function handleRosterAddPitcher(team) {
     const name = (rosterAddPitcherInputs[team] || '').trim();
     if (!name) return;
-    const { data: saved } = await supabase.from('rosters').insert({
+    const { data: saved } = await rostersApi.create({
       game_id: gameId, player_name: name, team, player_role: 'pitcher', throws: null,
-    }).select().single();
+    });
     const entry = saved || { player_name: name, team, player_role: 'pitcher', id: Date.now() };
     setRoster((prev) => [...prev, entry]);
     if (team === game.away_team) setAwayPitchers((prev) => [...prev, entry]);
@@ -776,10 +774,10 @@ export default function LiveScoring() {
     if (!name) return;
     const teamBatters = roster.filter((p) => p.team === team && (p.player_role === 'batter' || p.player_role === 'both'));
     const newOrder = teamBatters.length + 1;
-    const { data: saved } = await supabase.from('rosters').insert({
+    const { data: saved } = await rostersApi.create({
       game_id: gameId, player_name: name, team, player_role: 'batter',
       batting_order: newOrder, bats: null,
-    }).select().single();
+    });
     const entry = saved || { player_name: name, team, player_role: 'batter', batting_order: newOrder, id: Date.now() };
     setRoster((prev) => [...prev, entry]);
     if (team === game.away_team) setAwayBatters((prev) => [...prev, entry]);
@@ -799,10 +797,10 @@ export default function LiveScoring() {
     if (batter.isPinchHitter && !batter.id) {
       // Pinch hitter: replace the current batter's lineup slot
       const currentOrder = currentBatters[currentBatterIdx]?.batting_order || currentBatterIdx + 1;
-      const { data: saved } = await supabase.from('rosters').insert({
+      const { data: saved } = await rostersApi.create({
         game_id: gameId, player_name: batter.player_name, team: battingTeam,
         player_role: 'batter', batting_order: currentOrder, bats: batter.bats || null,
-      }).select().single();
+      });
       const newEntry = saved || { ...batter, id: Date.now(), batting_order: currentOrder, team: battingTeam, player_role: 'batter' };
       const updater = (prev) => prev.map((b, i) => i === currentBatterIdx ? newEntry : b);
       if (halfInning === 'TOP') { setAwayBatters(updater); setAwayBatterIdx(currentBatterIdx); }
@@ -811,10 +809,10 @@ export default function LiveScoring() {
       setBatterSide(newEntry.bats || '');
     } else if (!batter.id) {
       // New player — append to end of lineup
-      const { data: saved } = await supabase.from('rosters').insert({
+      const { data: saved } = await rostersApi.create({
         game_id: gameId, player_name: batter.player_name, team: battingTeam,
         player_role: 'batter', batting_order: currentBatters.length + 1, bats: batter.bats || null,
-      }).select().single();
+      });
       const newEntry = saved || { ...batter, id: Date.now(), batting_order: currentBatters.length + 1 };
       if (halfInning === 'TOP') { setAwayBatters((prev) => [...prev, newEntry]); setAwayBatterIdx(currentBatters.length); }
       else { setHomeBatters((prev) => [...prev, newEntry]); setHomeBatterIdx(currentBatters.length); }
@@ -869,7 +867,7 @@ export default function LiveScoring() {
       pitch_location_y: null,
     };
 
-    const { data: inserted, error } = await supabase.from('pitches').insert(pitchData).select().single();
+    const { data: inserted, error } = await pitchesApi.create(pitchData);
     if (error) { setToast(error.message); setSubmitting(false); return; }
 
     const { outsAdded } = advanceCount(balls, strikes, eventOutcome);
@@ -907,7 +905,7 @@ export default function LiveScoring() {
   }
 
   async function handleEndGame() {
-    await supabase.from('games').update({ status: 'completed' }).eq('id', gameId);
+    await gamesApi.update(gameId, { status: 'completed' });
     navigate('/');
   }
 
@@ -943,7 +941,7 @@ export default function LiveScoring() {
           onChange={async (e) => {
             const newDate = e.target.value;
             if (!newDate || newDate === game.date) return;
-            const { error } = await supabase.from('games').update({ date: newDate }).eq('id', gameId);
+            const { error } = await gamesApi.update(gameId, { date: newDate });
             if (error) { setToast(error.message); return; }
             setGame((prev) => ({ ...prev, date: newDate }));
             setToast('Game date updated');
@@ -951,7 +949,7 @@ export default function LiveScoring() {
         />
         <button type="button" className={styles.viewLogBtn}
           onClick={async () => {
-            const { data } = await supabase.from('pitches').select('*').eq('game_id', gameId).order('pitch_number');
+            const { data } = await pitchesApi.listForGame(gameId);
             setGamePitches(data || []);
             setShowGameLog(true);
           }}>
@@ -964,7 +962,7 @@ export default function LiveScoring() {
           onClick={() => { setGameOverAuto(false); setShowGameOverModal(true); }}>
           End Game
         </button>
-        <button type="button" onClick={() => supabase.auth.signOut()} className={styles.signOut}>
+        <button type="button" onClick={() => auth.signOut()} className={styles.signOut}>
           Sign Out
         </button>
       </nav>

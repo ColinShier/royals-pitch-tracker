@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import * as auth from '../lib/api/auth';
+import * as gamesApi from '../lib/api/games';
+import * as scheduleApi from '../lib/api/schedule';
 import { ensureProfile, fetchProfiles, isAdminUser, displayName } from '../lib/profile';
 import { fetchMyTeams, fetchTeamMemberIds } from '../lib/teams';
 import { weekStart, addDays, formatWeekLabel, inWeek, todayStr } from '../lib/week';
@@ -171,13 +173,9 @@ export default function Schedule() {
 
     const [{ data: mine }, allProfiles, { data: sheet, error: sheetErr }, teams] = await Promise.all([
       // Games I logged OR am assigned to
-      supabase.from('games').select('*')
-        .or(`logged_by.eq.${user.email},assigned_to.eq.${user.email}`)
-        .order('date', { ascending: false }),
+      gamesApi.listForUser(user.email),
       fetchProfiles(),
-      supabase.from('scheduled_games').select('*')
-        .order('game_date', { ascending: true })
-        .order('game_time', { ascending: true }),
+      scheduleApi.listAll(),
       fetchMyTeams(user.id),
     ]);
     setMyGames(mine || []);
@@ -199,11 +197,7 @@ export default function Schedule() {
     const defaultDate = inWeek(todayStr(), selectedWeek) ? todayStr() : selectedWeek;
     const insert = { game_date: defaultDate };
     if (myTeams[0]) insert.team_id = myTeams[0].id;
-    const { data, error } = await supabase
-      .from('scheduled_games')
-      .insert(insert)
-      .select()
-      .single();
+    const { data, error } = await scheduleApi.create(insert);
     if (error) {
       setToast(`${error.message} — make sure the schedule SQL has been run in Supabase.`);
       return;
@@ -221,10 +215,7 @@ export default function Schedule() {
     }
     setPublishing(true);
     const now = new Date().toISOString();
-    const { error } = await supabase
-      .from('scheduled_games')
-      .update({ published: true, published_at: now })
-      .in('id', draftIds);
+    const { error } = await scheduleApi.publish(draftIds, now);
     setPublishing(false);
     if (error) {
       setToast(error.message);
@@ -242,10 +233,7 @@ export default function Schedule() {
   }
 
   async function handleScheduleChange(id, field, value) {
-    const { error } = await supabase
-      .from('scheduled_games')
-      .update({ [field]: value || null })
-      .eq('id', id);
+    const { error } = await scheduleApi.update(id, { [field]: value || null });
     if (error) {
       setToast(error.message);
       return;
@@ -254,7 +242,7 @@ export default function Schedule() {
   }
 
   async function handleScheduleDelete(id) {
-    const { error } = await supabase.from('scheduled_games').delete().eq('id', id);
+    const { error } = await scheduleApi.remove(id);
     if (error) {
       setToast(error.message);
       return;
@@ -290,7 +278,7 @@ export default function Schedule() {
         <Link to="/" className={styles.backLink}>← Dashboard</Link>
         <span className={styles.navTitle}>My Games &amp; Schedule</span>
         <Link to="/profile" className={styles.backLink}>Profile</Link>
-        <button type="button" onClick={() => supabase.auth.signOut()} className={styles.signOut}>
+        <button type="button" onClick={() => auth.signOut()} className={styles.signOut}>
           Sign Out
         </button>
       </nav>

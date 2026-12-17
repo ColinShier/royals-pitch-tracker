@@ -1,4 +1,5 @@
-import { supabase } from './supabase';
+import * as auth from './api/auth';
+import * as profilesApi from './api/profiles';
 
 // Entering this code on the Profile page grants admin access. Set VITE_ADMIN_CODE
 // in .env (gitignored). With no code configured, the unlock form is inert — an
@@ -25,27 +26,19 @@ export function isAdminUser(email, profile) {
 // Fetches the signed-in user and their profile row, creating the row if missing.
 // Returns { user, profile }; profile is null if the profiles table doesn't exist yet.
 export async function ensureProfile() {
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await auth.getUser();
   if (!user) return { user: null, profile: null };
 
-  const { data: existing, error } = await supabase
-    .from('profiles')
-    .select('*')
-    .eq('user_id', user.id)
-    .maybeSingle();
+  const { data: existing, error } = await profilesApi.getByUserId(user.id);
   if (error) return { user, profile: null };
   if (existing) return { user, profile: existing };
 
-  const { data: created } = await supabase
-    .from('profiles')
-    .insert({ user_id: user.id, email: user.email })
-    .select()
-    .single();
+  const { data: created } = await profilesApi.create({ user_id: user.id, email: user.email });
   return { user, profile: created || null };
 }
 
 export async function fetchProfiles() {
-  const { data } = await supabase.from('profiles').select('*').order('email');
+  const { data } = await profilesApi.list();
   return data || [];
 }
 
