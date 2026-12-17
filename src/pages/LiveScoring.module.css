@@ -1,0 +1,1514 @@
+.page {
+  min-height: 100vh;
+  background: var(--bg-base);
+  display: flex;
+  flex-direction: column;
+}
+
+.nav {
+  background: var(--bg-nav);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.navBrand {
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  margin-right: auto;
+}
+
+.navGame {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.navDate {
+  background: transparent;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  color: #94a3b8;
+  font-size: 13px;
+  font-family: inherit;
+  padding: 2px 6px;
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+.navDate:hover,
+.navDate:focus {
+  border-color: #64748b;
+  color: white;
+}
+
+.signOut {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.signOut:hover {
+  color: white;
+}
+
+.loading {
+  padding: 32px 24px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Three-column layout */
+.columns {
+  display: grid;
+  grid-template-columns: 220px 1fr 220px;
+  gap: 0;
+  flex: 1;
+  min-width: 1024px;
+  height: calc(100vh - 48px);
+  overflow: auto;
+}
+
+.leftCol {
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  background: var(--bg-surface);
+  padding: 0;
+}
+
+.centerCol {
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--bg-base);
+}
+
+.rightCol {
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  background: var(--bg-surface);
+  padding: 0;
+}
+
+/* Sections in side columns */
+.section {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sectionLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+/* Scoreboard */
+.halfInningDisplay {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.halfLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+.inningNum {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.outsRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.statLabel {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  min-width: 32px;
+}
+
+.outsDots {
+  display: flex;
+  gap: 5px;
+}
+
+.outDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  display: block;
+}
+
+.outDotFilled {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+.countDisplay {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.countNum {
+  font-size: 32px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.countLabel {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Diamond */
+.diamondWrap {
+  display: flex;
+  justify-content: center;
+}
+
+/* Matchup */
+.matchupRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.matchupRole {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  min-width: 44px;
+}
+
+.matchupName {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.matchupInput {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'IBM Plex Sans', sans-serif;
+  color: var(--text-primary);
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border-strong);
+  outline: none;
+  padding: 2px 4px;
+  min-width: 0;
+}
+
+.matchupInput:focus {
+  border-bottom-color: var(--accent);
+}
+
+.matchupInput::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.secondaryBtn {
+  margin-top: 8px;
+  padding: 5px 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.secondaryBtn:hover {
+  background: var(--bg-elevated);
+}
+
+/* Recent pitches */
+.recentPitch,
+.atBatPitch {
+  display: grid;
+  grid-template-columns: 28px 28px 1fr auto;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 3px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+
+.atBatPitch {
+  grid-template-columns: 20px 28px 1fr;
+}
+
+.recentPitch:last-of-type,
+.atBatPitch:last-of-type {
+  border-bottom: none;
+}
+
+.pitchNum {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pitchType {
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.pitchOutcome {
+  font-size: 12px;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pitchCount {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.undoBtn {
+  margin-top: 10px;
+  padding: 5px 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+  width: 100%;
+}
+
+.undoBtn:hover:not(:disabled) {
+  background: var(--bg-elevated);
+}
+
+.undoBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.emptyText {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Strike zone field */
+.zoneField {}
+
+/* Center column */
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fieldLabel {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.buttonGroup {
+  display: flex;
+}
+
+.segBtn {
+  flex: 1;
+  padding: 6px 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-left: -1px;
+}
+
+.segBtn:first-child {
+  border-radius: 4px 0 0 4px;
+  margin-left: 0;
+}
+
+.segBtn:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.segBtnActive {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+  z-index: 1;
+}
+
+.numberInput {
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 14px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  outline: none;
+  max-width: 120px;
+  font-variant-numeric: tabular-nums;
+}
+
+.numberInput:focus {
+  border-color: var(--accent);
+}
+
+.textarea {
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding: 7px 10px;
+  font-size: 13px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  outline: none;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.textarea:focus {
+  border-color: var(--accent);
+}
+
+/* Unknown pitch shortcut */
+.unknownPitchBtn {
+  align-self: flex-start;
+  padding: 5px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.unknownPitchBtn:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+/* Handedness toggles in At Bat section */
+.handednessGroup {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.handBtn {
+  padding: 2px 5px;
+  background: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  line-height: 1.4;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.handBtn:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.handBtnActive {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* Pitch button */
+.pitchBtn {
+  padding: 10px 16px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+}
+
+.pitchBtn:hover {
+  background: var(--accent-hover);
+}
+
+/* Outcome modal */
+.outcomeModal {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  width: 360px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.outcomeModalHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.pitchTypeHint {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 12px 0 4px;
+  text-align: center;
+}
+
+.outcomeModalTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.backBtn {
+  padding: 3px 8px;
+  background: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.backBtn:hover {
+  background: var(--bg-elevated);
+}
+
+.outcomeSection {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.outcomeSection:last-of-type {
+  border-bottom: none;
+}
+
+.outcomeSectionLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+  display: inline-block;
+  margin-bottom: 3px;
+}
+
+.ballLabel {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.strikeLabel {
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.hitLabel {
+  color: #16a34a;
+  background: #f0fdf4;
+}
+
+.outLabelStyle {
+  color: #475569;
+  background: #f1f5f9;
+}
+
+/* Full-width vertical outcome buttons */
+.outcomeRowBtn {
+  display: block;
+  width: 100%;
+  padding: 9px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.outcomeRowBtn:hover {
+  background: var(--bg-elevated);
+}
+
+/* Ball outcomes */
+.ballBtnSelected {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+/* Strike outcomes */
+.strikeBtnSelected {
+  background: #dc2626;
+  color: white;
+  border-color: #dc2626;
+}
+
+/* Hit outcomes */
+.hitRowBtn {
+  border-color: #16a34a;
+  color: #16a34a;
+}
+
+.hitBtnSelected {
+  background: #16a34a;
+  color: white;
+  border-color: #16a34a;
+}
+
+/* Out outcomes */
+.outRowBtn {
+  border-color: #475569;
+  color: #475569;
+}
+
+.outBtnSelected {
+  background: #475569;
+  color: white;
+  border-color: #475569;
+}
+
+/* Ball in Play expander */
+.ballInPlayBtn {
+  display: block;
+  width: 100%;
+  padding: 9px 14px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.ballInPlayBtn:hover {
+  background: var(--border);
+}
+
+.undoModalBtn {
+  padding: 8px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.undoModalBtn:hover:not(:disabled) {
+  background: var(--bg-elevated);
+}
+
+.undoModalBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.overlayActions {
+  display: flex;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+}
+
+.cancelBtn {
+  padding: 8px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.cancelBtn:hover {
+  background: var(--bg-elevated);
+}
+
+.submitBtn {
+  flex: 1;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.submitBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Right column */
+.lineupRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.lineupRow:hover {
+  background: var(--bg-elevated);
+  margin: 0 -14px;
+  padding: 5px 14px;
+}
+
+.lineupRow:last-child {
+  border-bottom: none;
+}
+
+.lineupRowActive {
+  background: var(--accent-subtle);
+  margin: 0 -14px;
+  padding: 5px 14px;
+}
+
+.lineupOrder {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  min-width: 16px;
+  font-size: 11px;
+}
+
+.lineupName {
+  flex: 1;
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lineupSide {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.pitcherStats {
+  display: flex;
+  gap: 12px;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.statValue {
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.statName {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Modals */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.flipModal {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  width: 400px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.flipModal h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.flipText {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.flipField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.select {
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 14px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  outline: none;
+  max-width: 120px;
+}
+
+.select:focus {
+  border-color: var(--accent);
+}
+
+.flipActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.primaryBtn {
+  padding: 7px 16px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.primaryBtn:hover {
+  background: var(--accent-hover);
+}
+
+.dangerBtn {
+  padding: 7px 16px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dangerBtn:hover {
+  background: #b91c1c;
+}
+
+.endGameNavBtn {
+  padding: 4px 12px;
+  background: none;
+  border: 1px solid #ef4444;
+  color: #ef4444;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.endGameNavBtn:hover {
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.fieldEventBtns {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fieldEventBtn {
+  display: block;
+  width: 100%;
+  padding: 7px 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-align: left;
+}
+
+.fieldEventBtn:hover:not(:disabled) {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.fieldEventBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Roster tab bar */
+.rosterTabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.rosterTab {
+  flex: 1;
+  padding: 7px 0;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.1s;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.rosterTab:hover {
+  color: var(--text-primary);
+}
+
+.rosterTabActive {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* Roster modal rows */
+.rosterTeamHead {
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.rosterSubHead {
+  padding: 5px 14px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.rosterEmpty {
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.rosterRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+  cursor: default;
+  user-select: none;
+}
+
+.rosterRow:hover {
+  background: var(--bg-elevated);
+}
+
+.rosterRowDragging {
+  opacity: 0.4;
+}
+
+.rosterRowOver {
+  border-top: 2px solid var(--accent);
+}
+
+.rosterDragHandle {
+  font-size: 14px;
+  color: var(--text-muted);
+  cursor: grab;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.rosterDragHandle:active {
+  cursor: grabbing;
+}
+
+.rosterOrder {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  min-width: 18px;
+  flex-shrink: 0;
+}
+
+.rosterName {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.rosterSide {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  padding: 1px 5px;
+  flex-shrink: 0;
+}
+
+.rosterEditBtn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0 2px;
+  line-height: 1;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.rosterRow:hover .rosterEditBtn {
+  opacity: 0.45;
+}
+
+.rosterEditBtn:hover {
+  color: var(--accent);
+  opacity: 1 !important;
+}
+
+.rosterEditInput {
+  flex: 1;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-size: 13px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  outline: none;
+  min-width: 0;
+}
+
+.rosterRemoveBtn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0 2px;
+  line-height: 1;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+.rosterRemoveBtn:hover {
+  color: #ef4444;
+  opacity: 1;
+}
+
+.rosterAddRow {
+  display: flex;
+  gap: 6px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--bg-base);
+}
+
+.rosterAddInput {
+  flex: 1;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 13px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  outline: none;
+  min-width: 0;
+}
+
+.rosterAddInput:focus {
+  border-color: var(--accent);
+}
+
+.rosterAddBtn {
+  padding: 5px 14px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'IBM Plex Sans', sans-serif;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.rosterAddBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Pinch hitter rows in roster modal */
+.rosterRowPH {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 28px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-base);
+}
+
+.rosterRowReplaced {
+  opacity: 0.5;
+}
+
+.rosterNameReplaced {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.phConnectorRoster {
+  font-size: 13px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.phBadgeRoster {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: var(--accent-subtle);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  padding: 1px 5px;
+  flex-shrink: 0;
+}
+
+/* Batter / Pinch Hitter add type toggle */
+.rosterAddTypeRow {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.rosterAddTypeBtn {
+  flex: 1;
+  padding: 5px 0;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.rosterAddTypeBtn:hover {
+  color: var(--text-primary);
+}
+
+.rosterAddTypeBtnActive {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.rosterPHSelect {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding: 5px 6px;
+  font-size: 12px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.rosterPHSelect:focus {
+  border-color: var(--accent);
+}
+
+/* Pinch hitter rows in right-column lineup */
+.lineupRowPH {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px 4px 22px;
+  cursor: pointer;
+  background: var(--bg-base);
+}
+
+.lineupRowPH:hover {
+  background: var(--bg-elevated);
+}
+
+.lineupRowReplaced {
+  opacity: 0.45;
+}
+
+.lineupNameReplaced {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.phConnector {
+  font-size: 12px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.phBadge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: var(--accent-subtle);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  padding: 1px 4px;
+  flex-shrink: 0;
+}
+
+/* Timer section */
+.timerRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.timerValue {
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  min-width: 60px;
+}
+
+.timerStartBtn {
+  padding: 6px 14px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.timerStartBtn:hover {
+  background: var(--accent-hover);
+}
+
+.timerStopBtn {
+  padding: 6px 14px;
+  background: var(--color-danger);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.timerStopBtn:hover {
+  opacity: 0.85;
+}
+
+.timerRecorded {
+  font-size: 12px;
+  color: var(--accent);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* Bench section in right column */
+.benchRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.benchPHBtn {
+  margin-left: auto;
+  padding: 2px 8px;
+  background: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: 'IBM Plex Sans', sans-serif;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.benchPHBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.benchPHPanel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0 6px 8px;
+  flex-wrap: wrap;
+}
+
+/* Fielder's Choice Safe button */
+.fcSafeLabel {
+  color: #16a34a;
+}
+
+.fcSafeBtn {
+  background: none;
+  color: #16a34a;
+  border: 1px solid #16a34a;
+}
+
+.fcSafeBtn:hover {
+  background: rgba(22, 163, 74, 0.08);
+}
+
+/* Bench sub-label in roster modal */
+.benchSubLabel {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 8px 10px 4px;
+  border-top: 1px solid var(--border);
+  margin-top: 2px;
+}
+
+/* View Log nav button */
+.viewLogBtn {
+  padding: 4px 12px;
+  background: none;
+  border: 1px solid #64748b;
+  color: #cbd5e1;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.viewLogBtn:hover {
+  background: rgba(255,255,255,0.08);
+  color: white;
+}
+
+/* Flip modal confirm text */
+.flipConfirmText {
+  font-size: 15px;
+  color: var(--text-primary);
+  background: var(--accent-subtle);
+  border-radius: 4px;
+  padding: 8px 12px;
+}
+
+/* Select full width inside flip modal */
+.flipActions .select {
+  max-width: none;
+  width: 100%;
+}
+
+/* Previous-inning pitches in recent list */
+.recentPitchPrev {
+  opacity: 0.45;
+}
+
+/* Game log modal */
+.gameLogModal {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  width: 90vw;
+  max-width: 1100px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.gameLogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.gameLogHeader h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.csvBtn {
+  padding: 5px 14px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.csvBtn:hover {
+  background: var(--accent-hover);
+}
+
+.closeLogBtn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 0 0 8px;
+  line-height: 1;
+}
+
+.gameLogTable {
+  overflow: auto;
+  flex: 1;
+  padding: 0;
+}
+
+.gameLogTable table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.gameLogTable th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-elevated);
+  padding: 8px 10px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+
+.gameLogTable td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.gameLogTable tr:hover td {
+  background: var(--accent-subtle);
+}

@@ -1,0 +1,124 @@
+.row {
+  border-bottom: 1px solid var(--border);
+}
+
+.row:hover {
+  background: var(--accent-subtle);
+}
+
+.row td {
+  padding: 0 16px;
+  height: 40px;
+  vertical-align: middle;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.date {
+  white-space: nowrap;
+  color: var(--text-secondary) !important;
+  font-size: 13px !important;
+}
+
+.dateInput {
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-family: inherit;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+.dateInput:hover,
+.dateInput:focus {
+  border-color: var(--border-strong);
+  background: var(--bg-surface);
+}
+
+.matchup {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.loggedBy {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.loggedByYou {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.loggedByNone {
+  color: var(--text-muted);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--text-secondary) !important;
+  padding: 0 8px !important;
+}
+
+.actions {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.actionBtn {
+  display: inline-block;
+  padding: 4px 8px;
+  font-size: 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  margin-left: 6px;
+  text-decoration: none;
+}
+
+.actionBtn:hover {
+  background: var(--bg-elevated);
+}
+
+.statusCell {
+  white-space: nowrap;
+  border-left: 1px solid var(--border);
+  padding-left: 12px !important;
+}
+
+.statusBtn {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 11px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-right: 3px;
+  text-decoration: none;
+  transition: border-color 0.1s, color 0.1s;
+}
+
+.statusBtn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.statusBtnActive {
+  color: #fff !important;
+}
+
+.deleteBtnInline {
+  color: #dc2626 !important;
+  border-color: #dc2626 !important;
+}
+
+.deleteBtnInline:hover {
+  background: #fef2f2 !important;
+}

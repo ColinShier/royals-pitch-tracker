@@ -1,0 +1,279 @@
+.page {
+  min-height: 100vh;
+  background: var(--bg-base);
+}
+
+.nav {
+  background: var(--bg-nav);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 48px;
+}
+
+.navBrand {
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navEmail {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.navLink {
+  position: relative;
+  color: #cbd5e1;
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navLink:hover {
+  color: white;
+}
+
+.profileBtn {
+  position: relative;
+  color: #cbd5e1;
+  font-size: 13px;
+  padding: 4px 10px;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.notifBadge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+}
+
+.profileBtn:hover {
+  color: white;
+  border-color: #64748b;
+}
+
+.signOut {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.signOut:hover {
+  color: white;
+}
+
+.content {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.newGameBtn {
+  padding: 7px 16px;
+  background: var(--accent);
+  color: white;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.newGameBtn:hover {
+  background: var(--accent-hover);
+  color: white;
+}
+
+.loading,
+.empty {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.section + .section {
+  margin-top: 28px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.sectionCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--border);
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+/* Assignee shown in the Logged By column when the game is assigned to you */
+.assignedYou {
+  font-weight: 600;
+  color: #ca8a04;
+}
+
+.upcomingRow td {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.upcomingDate {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.upcomingTime,
+.upcomingAssigned {
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+.upcomingBtn {
+  display: inline-block;
+  padding: 4px 10px;
+  margin-right: 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.upcomingBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tableWrap {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead tr {
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.table th {
+  padding: 0 16px;
+  height: 36px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.sortableHeader {
+  cursor: pointer;
+  user-select: none;
+}
+
+.sortableHeader:hover {
+  color: var(--text-primary);
+}
+
+.numHeader {
+  text-align: right;
+  padding: 0 8px !important;
+}
+
+.actionsHeader {
+  text-align: right;
+}
+
+.statusHeader {
+  border-left: 1px solid var(--border);
+  padding-left: 20px !important;
+}
+
+.filterRow {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.filterBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.12s, border-color 0.12s, background 0.12s;
+}
+
+.filterBtn:hover {
+  color: var(--text-primary);
+  border-color: var(--text-muted);
+}
+
+.filterBtnActive {
+  /* color/background/border set via inline style per status */
+}
+
+.filterEmpty {
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 8px 0;
+}
